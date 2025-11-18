@@ -1,0 +1,12 @@
+[Unit]
+Description=Rusty Bazel Process Monitor
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/process_monitor /etc/rusty-bazel/monitor.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
